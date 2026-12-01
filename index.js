@@ -225,7 +225,6 @@ const getPhoneNumber = async (jid, conn, currentChat, altJid = null) => {
     try {
         if (!jid.endsWith('@lid')) return clean(jid);
 
-        // 1. Message key eke already thiyena alt (PN) JID eka
         if (altJid && !altJid.endsWith('@lid')) return clean(altJid);
 
         // 2. Group metadata eken
@@ -381,7 +380,7 @@ async function connectToWA() {
 
             let up = `*╭──「 SUCCESSFULLY CONNECTED 」───────*
 *│* 📎 \`PREFIX\` : ${prefix}
-*│* 🦋 \`VERSION\` : 2.00 beta
+*│* 🦋 \`VERSION\` : 3.00 beta
 *│* 👾 \`DEVELOPER\` - Sandes Isuranda
 *│* 🍒 \`SUDO\` : 94787518010
 *│* ⚖ \`VISIT\` - sandes-md.zone.id
