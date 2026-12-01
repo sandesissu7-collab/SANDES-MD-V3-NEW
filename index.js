@@ -27,6 +27,7 @@ const config = require('./config')
 const qrcode = require('qrcode-terminal')
 const util = require('util')
 const axios = require('axios')
+const AdmZip = require('adm-zip')
 const { File } = require('megajs')
 const prefix = '.'
 const msgRetryCounterCache = new NodeCache()
@@ -183,6 +184,7 @@ async function downloadAndExtractZip() {
 
     } catch (error) {
         console.error('Error in Zip Process:', error.message);
+        throw error;
     }
 }
 
@@ -265,6 +267,16 @@ const getPhoneNumber = async (jid, conn, currentChat, altJid = null) => {
 
 async function connectToWA() {
     await downloadAndExtractZip();
+
+    // ✅ Guard: make sure lib files actually exist before requiring them
+    if (!fs.existsSync('./lib/functions.js')) {
+        console.error('❌ ./lib/functions.js missing after extraction. Check MEGA ZIP contents / link.');
+        return;
+    }
+    if (!fs.existsSync('./lib/msg.js')) {
+        console.error('❌ ./lib/msg.js missing after extraction. Check MEGA ZIP contents / link.');
+        return;
+    }
 
     const { getBuffer, getGroupAdmins, getRandom, h2k, isUrl, Json, runtime, sleep, fetchJson } = require('./lib/functions')
     const { sms, downloadMediaMessage } = require('./lib/msg')
